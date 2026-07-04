@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'db/database_helper.dart';
 import 'models/models.dart';
+import 'screens/plant_id_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -91,6 +92,9 @@ class _SplashScreenState extends State<SplashScreen>
       statusBarIconBrightness: Brightness.light,
     ));
 
+    // Ocultar la barra de navegación (botones de atrás, inicio, apps) al iniciar
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1800),
@@ -117,7 +121,7 @@ class _SplashScreenState extends State<SplashScreen>
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
-            pageBuilder: (_, __, ___) =>
+            pageBuilder: (context, animation, secondaryAnimation) =>
             profile != null ? HomeScreen(profile: profile) : const LoginScreen(),
             transitionsBuilder: (_, anim, __, child) =>
                 FadeTransition(opacity: anim, child: child),
@@ -145,7 +149,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF1B4332), // Cambio de negro a verde bosque
       body: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -280,7 +284,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // Header con logo
           Container(
             width: double.infinity,
-            color: Colors.black,
+            color: const Color(0xFF1B4332), // Verde bosque profundo
             child: SafeArea(
               bottom: false,
               child: Padding(
@@ -415,13 +419,15 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const Color headerColor = Color(0xFF1B4332); // Verde bosque profundo (no negro)
+    
     return Scaffold(
       backgroundColor: const Color(0xFFF0F7F0),
       body: Column(
         children: [
           Container(
             width: double.infinity,
-            color: Colors.black,
+            color: headerColor,
             child: SafeArea(
               bottom: false,
               child: Padding(
@@ -509,23 +515,23 @@ class HomeScreen extends StatelessWidget {
                         const SizedBox(height: 14),
                         Expanded(
                           child: _MenuCard(
+                            emoji: '📸',
+                            title: 'Identificar planta',
+                            subtitle: 'Usa tu cámara para saber qué planta tienes',
+                            color: const Color(0xFFF3E5F5),
+                            onTap: () => Navigator.push(context,
+                                MaterialPageRoute(builder: (_) => PlantIdScreen(profile: profile))),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Expanded(
+                          child: _MenuCard(
                             emoji: '📚',
                             title: 'Catálogo de plantas',
                             subtitle: '103 plantas del listado oficial MinSal Chile',
                             color: const Color(0xFFE3F2FD),
                             onTap: () => Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const CatalogScreen())),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        Expanded(
-                          child: _MenuCard(
-                            emoji: '📍',
-                            title: 'Plantas locales',
-                            subtitle: 'Plantas nativas y de fácil acceso en Chile',
-                            color: const Color(0xFFFFF3E0),
-                            onTap: () => Navigator.push(context,
-                                MaterialPageRoute(builder: (_) => const LocalPlantsScreen())),
                           ),
                         ),
                       ],

@@ -182,6 +182,13 @@ class DatabaseHelper {
     return Plant.fromMap(maps.first);
   }
 
+  Future<Plant?> getPlantByName(String name) async {
+    final db = await database;
+    final maps = await db.query('plants', where: 'name = ?', whereArgs: [name], limit: 1);
+    if (maps.isEmpty) return null;
+    return Plant.fromMap(maps.first);
+  }
+
   Future<int> insertPlant(Plant plant) async {
     final db = await database;
     return await db.insert('plants', plant.toMap());
