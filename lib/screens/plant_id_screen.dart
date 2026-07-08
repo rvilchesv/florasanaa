@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import '../services/tflite_service.dart';
 import '../db/database_helper.dart';
 import '../models/models.dart';
-import '../main.dart'; // Para acceder a PlantDetailScreen si está allí, o mejor moverlo
+import '../main.dart';
 
 class PlantIdScreen extends StatefulWidget {
   final UserProfile profile;
@@ -62,9 +62,7 @@ class _PlantIdScreenState extends State<PlantIdScreen> {
 
     final results = await TfLiteService.runModelOnImage(_image!);
     if (results != null && results.isNotEmpty) {
-      // El resultado suele ser [{confidence: 0.99, index: 0, label: "0 ALOE"}]
       final String labelWithIndex = results[0]['label'];
-      // Extraer solo el nombre (después del índice)
       final parts = labelWithIndex.split(' ');
       final plantName = parts.length > 1 ? parts.sublist(1).join(' ') : labelWithIndex;
 

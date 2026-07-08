@@ -7,7 +7,6 @@ import 'screens/plant_id_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    // Inicializa la base de datos al arrancar
     await DatabaseHelper.instance.database;
   } catch (e) {
     debugPrint('Error inicializando base de datos: $e');
@@ -15,7 +14,7 @@ void main() async {
   runApp(const FloraSanaApp());
 }
 
-// ─── APP PRINCIPAL ────────────────────────────────────────────────────────────
+// ─── APP PRINCIPAL ─────
 
 class FloraSanaApp extends StatelessWidget {
   const FloraSanaApp({super.key});
@@ -69,7 +68,7 @@ class FloraSanaApp extends StatelessWidget {
   }
 }
 
-// ─── SPLASH SCREEN ────────────────────────────────────────────────────────────
+// ─── SPLASH SCREEN ────
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -92,7 +91,6 @@ class _SplashScreenState extends State<SplashScreen>
       statusBarIconBrightness: Brightness.light,
     ));
 
-    // Ocultar la barra de navegación (botones de atrás, inicio, apps) al iniciar
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
     _controller = AnimationController(
@@ -110,7 +108,6 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    // Navegar después de 3 segundos
     Future.delayed(const Duration(seconds: 3), () async {
       if (!mounted) return;
       
@@ -130,7 +127,6 @@ class _SplashScreenState extends State<SplashScreen>
         );
       } catch (e) {
         debugPrint('Error al cargar perfil: $e');
-        // Si hay error, al menos intentamos ir al login
         if (!mounted) return;
         Navigator.pushReplacement(
           context,
@@ -149,7 +145,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1B4332), // Cambio de negro a verde bosque
+      backgroundColor: const Color(0xFF1B4332),
       body: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -160,7 +156,6 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Splash image (splashscreen.png)
                   Image.asset(
                     'assets/images/splashscreen.png',
                     width: MediaQuery.of(context).size.width * 0.85,
@@ -210,7 +205,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-// ─── PANTALLA LOGIN ───────────────────────────────────────────────────────────
+// ─── PANTALLA LOGIN ─────
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -281,20 +276,18 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: const Color(0xFFF0F7F0),
       body: Column(
         children: [
-          // Header con logo
           Container(
             width: double.infinity,
-            color: const Color(0xFF1B4332), // Verde bosque profundo
+            color: const Color(0xFF1B4332),
             child: SafeArea(
               bottom: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
                 child: Column(
                   children: [
-                    // Logo (logo.png)
                     Image.asset(
                       'assets/images/logo.png',
-                      height: 180, // Enorme en el login también
+                      height: 180,
                       fit: BoxFit.contain,
                       errorBuilder: (_, __, ___) => const Column(
                         children: [
@@ -401,7 +394,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// ─── PANTALLA INICIO ──────────────────────────────────────────────────────────
+// ─── PANTALLA INICIO ────
 
 class HomeScreen extends StatelessWidget {
   final UserProfile profile;
@@ -419,7 +412,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color headerColor = Color(0xFF1B4332); // Verde bosque profundo (no negro)
+    const Color headerColor = Color(0xFF1B4332);
     
     return Scaffold(
       backgroundColor: const Color(0xFFF0F7F0),
@@ -431,7 +424,7 @@ class HomeScreen extends StatelessWidget {
             child: SafeArea(
               bottom: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 10, 10, 10), // Menos padding para más espacio
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -440,7 +433,7 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         Image.asset(
                           'assets/images/logo.png',
-                          height: 150, // ¡TAMAÑO EXTRA GRANDE!
+                          height: 150,
                           fit: BoxFit.contain,
                           errorBuilder: (_, __, ___) =>
                             const Text('🌿', style: TextStyle(fontSize: 60)),
@@ -759,7 +752,7 @@ class _SymptomsScreenState extends State<SymptomsScreen> {
   }
 }
 
-// ─── PANTALLA RESULTADO ───────────────────────────────────────────────────────
+// ─── PANTALLA RESULTADO ────
 
 class ResultScreen extends StatelessWidget {
   final List<String> symptoms;
@@ -778,7 +771,6 @@ class ResultScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Síntomas seleccionados
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
@@ -937,7 +929,7 @@ class ResultScreen extends StatelessWidget {
   }
 }
 
-// ─── PANTALLA CATÁLOGO ────────────────────────────────────────────────────────
+// ─── PANTALLA CATÁLOGO ───
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -1063,7 +1055,7 @@ class _PlantTile extends StatelessWidget {
   }
 }
 
-// ─── DETALLE DE PLANTA ────────────────────────────────────────────────────────
+// ─── DETALLE DE PLANTA ────
 
 class PlantDetailScreen extends StatelessWidget {
   final Plant plant;
@@ -1216,7 +1208,7 @@ class _Section extends StatelessWidget {
   }
 }
 
-// ─── PLANTAS LOCALES ──────────────────────────────────────────────────────────
+// ─── PLANTAS LOCALES ────
 
 class LocalPlantsScreen extends StatefulWidget {
   const LocalPlantsScreen({super.key});

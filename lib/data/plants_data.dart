@@ -1,6 +1,6 @@
 import '../models/models.dart';
 
-// ─── PLANTAS DEL LIBRO 'MEDICAMENTOS HERBARIOS TRADICIONALES' MINSAL CHILE 2009 ─
+// ─── PLANTAS DEL LIBRO MEDICAMENTOS HERBARIOS TRADICIONALES DEL MINSAL CHILE 2009 ─
 // Fuente: Ministerio de Salud de Chile, 103 plantas oficiales
 
 const List<Plant> kAllPlants = [
@@ -1450,7 +1450,7 @@ const List<Plant> kAllPlants = [
   ),
 ];
 
-// ─── SÍNTOMAS POR CATEGORÍA ─────────────────────────────────────────────────────
+// ─── SÍNTOMAS POR CATEGORÍA ───
 
 const Map<String, List<String>> kSymptomsByCategory = {
   'Gripe y Resfriado': ['Gripe', 'Resfriado', 'Fiebre', 'Tos', 'Congestión nasal', 'Bronquitis'],

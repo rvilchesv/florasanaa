@@ -1,4 +1,4 @@
-// ─── MODELOS DE DATOS FLORASANA ──────────────────────────────────────────────
+// ─── MODELOS DE DATOS FLORASANA ────
 
 class Plant {
   final int? id;
@@ -7,10 +7,10 @@ class Plant {
   final String category;
   final String uses;
   final String preparation;
-  final String symptoms; // CSV string almacenado en SQLite
-  final String avoidWith; // CSV string
+  final String symptoms; // ESTA PARTE ESTA EN SQLITE
+  final String avoidWith;
   final String precautions;
-  final int isLocal; // SQLite no tiene bool, usamos 0/1
+  final int isLocal;
   final String locality;
   final String scientificName;
   final String region;
@@ -79,7 +79,7 @@ class Plant {
 class UserProfile {
   final int? id;
   final String name;
-  final String chronicConditions; // CSV
+  final String chronicConditions;
 
   const UserProfile({
     this.id,

@@ -45,7 +45,7 @@ class DatabaseHelper {
   }
 
   Future _createDB(Database db, int version) async {
-    // Tabla plantas
+    // 1. Tabla plantas
     await db.execute('''
       CREATE TABLE plants (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -65,7 +65,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabla perfil de usuario
+    // 2. Tabla perfil de usuario
     await db.execute('''
       CREATE TABLE user_profile (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -74,7 +74,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabla enfermedades crónicas
+    // 3. Tabla enfermedades crónicas
     await db.execute('''
       CREATE TABLE chronic_conditions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -83,7 +83,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabla síntomas
+    // 4. Tabla síntomas
     await db.execute('''
       CREATE TABLE symptoms (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -92,7 +92,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabla historial de búsquedas
+    // 5. Tabla historial de búsquedas
     await db.execute('''
       CREATE TABLE search_history (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -134,7 +134,7 @@ class DatabaseHelper {
     await batch.commit(noResult: true);
   }
 
-  // ─── PLANTAS ───────────────────────────────────────────────────────────────
+  // ─── PLANTAS ───
 
   Future<List<Plant>> getAllPlants() async {
     final db = await database;
@@ -204,7 +204,7 @@ class DatabaseHelper {
     return await db.delete('plants', where: 'id = ?', whereArgs: [id]);
   }
 
-  // ─── PERFIL USUARIO ────────────────────────────────────────────────────────
+  // ─── PERFIL USUARIO ────
 
   Future<UserProfile?> getUserProfile() async {
     final db = await database;
@@ -216,7 +216,6 @@ class DatabaseHelper {
   Future<int> saveUserProfile(UserProfile profile) async {
     final db = await database;
     final data = profile.toMap();
-    // Eliminamos el ID del mapa para evitar conflictos al actualizar o insertar
     data.remove('id');
     
     final existing = await getUserProfile();
@@ -226,13 +225,13 @@ class DatabaseHelper {
       return await db.update(
         'user_profile',
         data,
-        where: 'id = ?',
+        where: 'id = ?', // NO OCUPAREMOS EL ID PARA EVITAR PROBLEMAS POR AHORA POR ESO LO ELIMINAMOS
         whereArgs: [existing.id],
       );
     }
   }
 
-  // ─── CONDICIONES CRÓNICAS ──────────────────────────────────────────────────
+  // ─── CONDICIONES CRÓNICAS ────
 
   Future<List<ChronicCondition>> getAllConditions() async {
     final db = await database;
@@ -240,7 +239,7 @@ class DatabaseHelper {
     return maps.map((m) => ChronicCondition.fromMap(m)).toList();
   }
 
-  // ─── SÍNTOMAS ──────────────────────────────────────────────────────────────
+  // ─── SÍNTOMAS ───
 
   Future<Map<String, List<String>>> getSymptomsGrouped() async {
     final db = await database;
@@ -253,7 +252,7 @@ class DatabaseHelper {
     return result;
   }
 
-  // ─── HISTORIAL ─────────────────────────────────────────────────────────────
+  // ─── HISTORIAL ───
 
   Future<void> saveSearch(List<String> symptoms, List<String> results) async {
     final db = await database;
@@ -264,7 +263,7 @@ class DatabaseHelper {
     });
   }
 
-  // ─── UTILIDADES ────────────────────────────────────────────────────────────
+  // ─── UTILIDADES ──────
 
   Future<void> close() async {
     final db = await database;

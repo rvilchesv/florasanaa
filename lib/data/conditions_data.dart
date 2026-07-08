@@ -1,6 +1,6 @@
 import '../models/models.dart';
 
-// ─── CONDICIONES DE SALUD GENERALES ───────────────────────────────────────────
+// ─── CONDICIONES DE SALUD GENERALES ───
 
 const List<ChronicCondition> kAllConditions = [
   ChronicCondition(name: 'Diabetes', description: 'Niveles de azúcar en sangre'),

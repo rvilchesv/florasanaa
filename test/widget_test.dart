@@ -12,10 +12,8 @@ import 'package:florasana/main.dart';
 
 void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
     await tester.pumpWidget(const FloraSanaApp());
-
-    // Verify that splash screen is shown
+    // para el splash screen
     expect(find.text('Medicina natural de Chile'), findsOneWidget);
   });
 }

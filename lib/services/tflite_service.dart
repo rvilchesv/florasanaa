@@ -27,10 +27,8 @@ class TfLiteService {
       img.Image? image = img.decodeImage(imageBytes);
       if (image == null) return null;
 
-      // REDIMENSIONADO MANUAL DE ALTA PRECISIÓN (224x224)
       img.Image resizedImage = img.copyResize(image, width: 224, height: 224);
 
-      // PREPARACIÓN DE BUFFER [1, 224, 224, 3]
       var input = List.generate(
         1,
         (index) => List.generate(
@@ -42,11 +40,9 @@ class TfLiteService {
         ),
       );
 
-      // NORMALIZACIÓN SEGÚN EL ESTÁNDAR DE TEACHABLE MACHINE
       for (var y = 0; y < 224; y++) {
         for (var x = 0; x < 224; x++) {
           var pixel = resizedImage.getPixel(x, y);
-          // pixel.r, pixel.g, pixel.b están en el rango 0-255
           input[0][y][x][0] = (pixel.r / 127.5) - 1.0;
           input[0][y][x][1] = (pixel.g / 127.5) - 1.0;
           input[0][y][x][2] = (pixel.b / 127.5) - 1.0;
@@ -69,7 +65,7 @@ class TfLiteService {
         }
       }
 
-      if (bestIndex != -1 && maxScore > 0.15) { // Bajamos el umbral para ser más sensibles
+      if (bestIndex != -1 && maxScore > 0.15) {
         return [
           {
             'label': _labels![bestIndex],
